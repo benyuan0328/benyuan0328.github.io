@@ -652,3 +652,30 @@ Improved mobile Navbar behavior by allowing the right-side nav links to scroll h
 ```
 
 Updated the hero image comment to match the current `scale(1.0)` behavior.
+
+### 2026-05-27 Company-Specific Version Template
+
+Created a `versions/` directory for future company-specific portfolio pages while keeping `index.html` as the general public version.
+
+```text
+index.html
+versions/company-template.html
+```
+
+Copied the current general version into `versions/company-template.html` as the base template for future customized applications.
+
+Because the template lives one folder deeper than `index.html`, updated local image paths inside the template to reference assets from the project root.
+
+```html
+<img src="../photo.jpg" alt="袁從晉 Ben">
+<img src="../Secure-PII-photo.jpg" class="pii-img" alt="企業級 PII 個資保護與還原引擎">
+<img src="../Linebot-photo.png" class="linebot-img" alt="Line Bot 智能對話記帳系統">
+<img src="../YanZi-wikipedia.jpg" class="yanzi-img" alt="孫燕姿音樂導覽">
+<img src="../PetGo-Logo.jpg" class="petgo-logo-img" alt="PetGo Logo">
+```
+
+This keeps the main site stable while allowing future URLs such as:
+
+```text
+https://benyuan0328.github.io/versions/company-template.html
+```
