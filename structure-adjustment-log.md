@@ -701,3 +701,37 @@ Public URL after GitHub Pages deployment:
 ```text
 https://benyuan0328.github.io/versions/phison.html
 ```
+
+### 2026-05-27 Asset Directory Cleanup
+
+Reorganized website image assets into a dedicated folder so the root directory stays focused on entry pages and project metadata.
+
+```text
+assets/images/profile.jpg
+assets/images/project-pii.jpg
+assets/images/project-linebot.png
+assets/images/project-yanzi.jpg
+assets/images/project-petgo.jpg
+```
+
+Renamed image files to describe their role instead of their source filename.
+
+```text
+photo.jpg -> assets/images/profile.jpg
+Secure-PII-photo.jpg -> assets/images/project-pii.jpg
+Linebot-photo.png -> assets/images/project-linebot.png
+YanZi-wikipedia.jpg -> assets/images/project-yanzi.jpg
+PetGo-Logo.jpg -> assets/images/project-petgo.jpg
+```
+
+Updated image paths across the general page and versioned pages.
+
+```html
+<!-- index.html -->
+<img src="assets/images/profile.jpg" alt="袁從晉 Ben">
+
+<!-- versions/*.html -->
+<img src="../assets/images/profile.jpg" alt="袁從晉 Ben">
+```
+
+Updated `.gitignore` to keep local editor, virtual environment, and private PDF files out of Git by default.

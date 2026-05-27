@@ -1,2 +1,5 @@
 .DS_Store
 index_*.html
+.vscode/
+.venv/
+*.pdf
