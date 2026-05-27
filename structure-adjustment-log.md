@@ -679,3 +679,25 @@ This keeps the main site stable while allowing future URLs such as:
 ```text
 https://benyuan0328.github.io/versions/company-template.html
 ```
+
+### 2026-05-27 PHISON Custom Version Page
+
+Created the first company-specific portfolio page for PHISON.
+
+```text
+versions/phison.html
+```
+
+The page was copied from `versions/company-template.html` so it keeps the current general layout and root-relative asset fixes for nested pages.
+
+Updated the browser title to identify the page as the PHISON customized resume version.
+
+```html
+<title>Ben | PHISON 客製履歷</title>
+```
+
+Public URL after GitHub Pages deployment:
+
+```text
+https://benyuan0328.github.io/versions/phison.html
+```
