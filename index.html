@@ -55,7 +55,29 @@
       height: 48px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .nav-brand {
+      font-size: 15px;
+      font-weight: 800;
+      color: #222222;
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: 0;
+      flex-shrink: 0;
+    }
+
+    .nav-brand:hover {
+      color: #222222;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
       gap: 0;
+      min-width: 0;
     }
 
     .nav-tab {
@@ -98,6 +120,7 @@
       gap: 1.75rem;
       align-items: flex-start;
       margin-bottom: 2.5rem;
+      scroll-margin-top: 88px;
     }
 
     .hero-photo {
@@ -119,8 +142,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.65);
-      /* 裡面的圖片縮放至 165% */
+      transform: scale(1.0);
+      /* 保持原始比例顯示照片 */
       transform-origin: center;
       transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -132,7 +155,7 @@
     }
 
     .hero-photo:hover img {
-      transform: scale(1.5);
+      transform: scale(1.05);
       /* 懸停時產生的視差微縮放 */
     }
 
@@ -145,15 +168,31 @@
       font-size: 22px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.25rem;
       line-height: 1.3;
+    }
+
+    .hero-position {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 1rem;
+      line-height: 1.5;
     }
 
     .hero-bio {
       font-size: 14px;
       color: var(--text);
       line-height: 1.8;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .hero-bio p {
+      margin-bottom: 1rem;
+    }
+
+    .hero-bio p:last-child {
+      margin-bottom: 0;
     }
 
     .hero-meta {
@@ -190,6 +229,7 @@
     /* ── SECTION ── */
     .section {
       margin-bottom: 2.5rem;
+      scroll-margin-top: 88px;
     }
 
     .section-title {
@@ -205,79 +245,35 @@
       margin-bottom: 2rem;
     }
 
-    /* ── EXPERTISE CARDS (2 欄，圖文水平) ── */
-    .expertise-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem 2.5rem;
-    }
-
-    .expertise-item {
-      display: flex;
-      gap: 1.5rem;
-      align-items: flex-start;
-      background: rgba(255, 255, 255, 0.6);
-      padding: 1.25rem;
-      border-radius: 12px;
-      border: 1px solid rgba(224, 224, 224, 0.5);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .expertise-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(76, 175, 150, 0.08);
-      border-color: rgba(76, 175, 150, 0.3);
-      background: #ffffff;
-    }
-
-    .expertise-img {
-      width: 60px;
-      height: 60px;
-      flex-shrink: 0;
-      background: rgba(76, 175, 150, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      overflow: hidden;
-      transition: all 0.3s ease;
-    }
-
-    .expertise-item:hover .expertise-img {
-      background: var(--green);
-    }
-
-    .expertise-item:hover .expertise-img svg {
-      stroke: #ffffff;
-    }
-
-    .expertise-img svg {
-      transition: stroke 0.3s ease;
-    }
-
-    .expertise-body {
-      flex: 1;
-    }
-
-    .expertise-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    .expertise-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.75;
-    }
-
-    .expertise-desc a {
-      color: var(--green);
-      text-decoration: underline;
-    }
-
     /* ── WORK EXPERIENCE ── */
+    .exp-subsection {
+      position: relative;
+      margin-bottom: 2.75rem;
+      padding-left: 1.25rem;
+      border-left: 2px solid rgba(76, 175, 150, 0.16);
+    }
+
+    .exp-subsection:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-subsection-title {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #2b5c4d;
+      margin-bottom: 1.25rem;
+      padding: 0.18rem 0.65rem;
+      border: 1px solid rgba(76, 175, 150, 0.28);
+      border-radius: 999px;
+      background: rgba(76, 175, 150, 0.06);
+    }
+
+    .exp-subsection-content {
+      padding-left: 1.25rem;
+    }
+
     .exp-item {
       margin-bottom: 2.75rem;
     }
@@ -340,6 +336,33 @@
       text-decoration: underline;
     }
 
+    .cert-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .cert-item {
+      border: 1px solid rgba(76, 175, 150, 0.35);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      background: rgba(76, 175, 150, 0.06);
+      min-width: 220px;
+    }
+
+    .cert-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #2b5c4d;
+      line-height: 1.45;
+    }
+
+    .cert-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
     .highlight-orange {
       color: var(--orange);
       font-weight: 500;
@@ -361,21 +384,22 @@
 
     .project-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem 2.5rem;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
       margin-bottom: 2rem;
     }
 
     .project-item {
       display: flex;
-      gap: 1rem;
+      gap: 1.4rem;
       align-items: flex-start;
+      padding: 0.6rem 0 1.25rem;
+      background: transparent;
     }
 
     .project-img {
-      width: 100px;
-      height: 100px;
-      /* 改為正方形，直向照片與 Logo 都適用 */
+      width: 150px;
+      aspect-ratio: 4 / 3;
       flex-shrink: 0;
       background: var(--bg-sidebar);
       display: flex;
@@ -409,22 +433,62 @@
     }
 
     .project-title {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.85rem;
     }
 
-    .project-desc {
+    .project-points {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 1rem;
+    }
+
+    .project-points li {
+      position: relative;
+      padding-left: 0.95rem;
       font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.7;
+      color: var(--text);
+      line-height: 1.75;
+      margin-bottom: 0.45rem;
+    }
+
+    .project-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65rem;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .project-points li:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-point-label {
+      font-weight: 700;
+      color: var(--text);
     }
 
     .project-tags {
-      margin-top: 0.4rem;
-      font-size: 12px;
-      color: var(--text-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-tag {
+      font-size: 13px;
+      line-height: 1.4;
+      padding: 0.08rem 0.55rem;
+      border: 1px solid rgba(76, 175, 150, 0.45);
+      border-radius: 999px;
+      background: rgba(76, 175, 150, 0.08);
+      color: #2b5c4d;
     }
 
     .project-link {
@@ -441,33 +505,82 @@
     }
 
     /* ── SKILLS ── */
-    .skills-block {
-      margin-bottom: 1.5rem;
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 2.5rem;
     }
 
-    .skills-block-title {
+    .skills-card {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      border: 1px solid rgba(224, 224, 224, 0.65);
+      border-radius: 8px;
+      padding: 1.25rem;
+      background: #ffffff;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .skills-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(76, 175, 150, 0.35);
+      box-shadow: 0 12px 24px rgba(76, 175, 150, 0.08);
+    }
+
+    .skills-card-body {
+      flex: 1;
+    }
+
+    .skills-card-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      background: rgba(76, 175, 150, 0.08);
+      color: var(--green);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .skills-card:hover .skills-card-icon {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .skills-card-icon svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .skills-card-title {
       font-size: 15px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 0.5rem;
+      line-height: 1.45;
+      margin-bottom: 0.45rem;
     }
 
-    .skills-list {
-      list-style: disc;
-      padding-left: 1.25rem;
+    .skills-title-en {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
     }
 
-    .skills-list li {
-      font-size: 14px;
-      color: var(--text);
-      line-height: 1.8;
+    .skills-summary {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.75;
     }
 
     /* ── FOOTER ── */
     .footer-msg {
       margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
       display: flex;
       align-items: flex-start;
       gap: 0.75rem;
@@ -503,22 +616,53 @@
         padding: 1.5rem 1.25rem 4rem;
       }
 
-      .expertise-grid {
-        grid-template-columns: 1fr;
+      .nav-inner {
+        padding: 0 1.25rem;
+        gap: 0.75rem;
       }
 
-      .expertise-item {
-        flex-direction: row;
-        align-items: flex-start;
+      .nav-brand {
+        font-size: 13px;
       }
 
-      .expertise-img {
-        width: 60px;
-        height: 60px;
+      .nav-tab {
+        padding: 0 0.45rem;
+        margin-right: 0.15rem;
+        font-size: 13px;
+      }
+
+      .nav-links {
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
       }
 
       .project-grid {
         grid-template-columns: 1fr;
+      }
+
+      .project-item {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 0.5rem 0 1rem;
+      }
+
+      .project-img {
+        width: 100%;
+        max-width: 220px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .skills-card {
+        gap: 1rem;
+        padding: 1.2rem 1.25rem;
       }
 
       .hero-photo {
@@ -530,6 +674,14 @@
       .hero-name {
         font-size: 18px;
       }
+
+      .hero {
+        scroll-margin-top: 72px;
+      }
+
+      .section {
+        scroll-margin-top: 72px;
+      }
     }
   </style>
 </head>
@@ -539,8 +691,14 @@
   <!-- NAV -->
   <nav>
     <div class="nav-inner">
-      <a class="nav-tab active" href="#about">關於</a>
-      <a class="nav-tab" href="#projects">作品集</a>
+      <a class="nav-brand" href="#about">袁從晉 Ben</a>
+      <div class="nav-links">
+        <a class="nav-tab active" href="#about">About</a>
+        <a class="nav-tab" href="#projects">Projects</a>
+        <a class="nav-tab" href="#skills">Skills</a>
+        <a class="nav-tab" href="#experience">Experience</a>
+        <a class="nav-tab" href="#contact">Contact</a>
+      </div>
     </div>
   </nav>
 
@@ -555,11 +713,11 @@
         </div>
         <div class="hero-body">
           <div class="hero-name">袁從晉 Ben</div>
-          <p class="hero-bio">
-            2001年出生，畢業於台北大學數位行銷系，商業管理背景轉型 AI 應用開發。擅長將商業邏輯轉化為可落地的 AI 工具，具備從需求分析、系統設計到雲端部署的完整實作能力。同時也是寵物自媒體品牌 PetGo
-            的創辦人，累積 23,000+
-            真實粉絲，熟悉短影音演算法與社群數據操盤。個性積極主動，樂於挑戰並解決真實問題。
-          </p>
+          <div class="hero-position">從「商業痛點」到「AI 落地」的跨領域人才</div>
+          <div class="hero-bio">
+            <p>畢業於台北大學數位行銷系，獨立完成兩個已上線的 AI 系統：企業級 PII 個資保護與還原引擎<span class="highlight-orange">（屏蔽率 100%）</span>與 Line Bot 智能對話記帳系統<span class="highlight-orange">（24/7 運行，月成本 $0）</span>，熟悉 Python、Docker、GCP 的完整開發與維運實戰。</p>
+            <p>具備商業管理與數位行銷背景，理解業務痛點與市場邏輯，能在技術開發與商業需求之間精準對焦。習慣獨立解決生產環境問題，期望在 AI 快速落地的團隊中，貢獻從需求定義、系統設計到實際交付的完整執行能力。</p>
+          </div>
           <div class="hero-meta">
             <span>台北市，台灣</span>
             <a href="mailto:benyuan0328@gmail.com">
@@ -581,183 +739,61 @@
         </div>
       </div>
 
-      <!-- 擅長領域 -->
-      <div class="section" id="expertise">
-        <div class="section-title">擅長領域</div>
-        <hr class="section-divider">
-        <div class="expertise-grid">
-
-          <!-- 1. AI 工具開發 -->
-          <div class="expertise-item">
-            <div class="expertise-img">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="#4caf96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="2" />
-                <rect x="9" y="9" width="6" height="6" rx="1" />
-                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3" />
-              </svg>
-            </div>
-            <div class="expertise-body">
-              <div class="expertise-title">AI 工具開發</div>
-              <div class="expertise-desc">具備 LLM API 串接、Prompt Engineering 與 n8n 自動化工作流設計能力，能從需求分析到雲端部署獨立完成 AI 產品，實際作品包含
-                <span class="highlight-orange">LINE Bot 記帳系統</span> 和 <span class="highlight-orange">PII個資保護引擎</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2. 數據分析 × 行銷策略 -->
-          <div class="expertise-item">
-            <div class="expertise-img">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="#4caf96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="20" x2="18" y2="10"></line>
-                <line x1="12" y1="20" x2="12" y2="4"></line>
-                <line x1="6" y1="20" x2="6" y2="14"></line>
-                <path d="M2 20h20"></path>
-              </svg>
-            </div>
-            <div class="expertise-body">
-              <div class="expertise-title">數據分析 × 行銷策略</div>
-              <div class="expertise-desc">熟悉 GA 數據分析、Meta 廣告操作與 KOL 行銷執行。曾執行 5 檔 Meta 廣告，<span
-                  class="highlight-orange">平均 CTR 提升至 5%，CPC 降低 30%</span>，能將數據洞察轉化為具體行銷決策</div>
-            </div>
-          </div>
-
-          <!-- 3. 短影音 × 自媒體經營 -->
-          <div class="expertise-item">
-            <div class="expertise-img">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="#4caf96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m22 8-6 4 6 4V8Z" />
-                <rect x="2" y="6" width="14" height="12" rx="2" />
-              </svg>
-            </div>
-            <div class="expertise-body">
-              <div class="expertise-title">短影音 × 自媒體經營</div>
-              <div class="expertise-desc">獨立創辦寵物自媒體 PetGo，從零累積 <span class="highlight-orange">23,000+ 真實粉絲</span>，熟悉
-                Instagram Reels 演算法，以前 3 秒視覺鉤子設計優化留存率，單支影片最高五十萬次觀看</div>
-            </div>
-          </div>
-
-          <!-- 4. 產品思維 × 專案執行 -->
-          <div class="expertise-item">
-            <div class="expertise-img">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="#4caf96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path
-                  d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-            </div>
-            <div class="expertise-body">
-              <div class="expertise-title">產品思維 × 專案執行</div>
-              <div class="expertise-desc">具備產品競品分析、wireframe 設計與使用者測試經驗，曾提出 10 項功能建議，<span class="highlight-orange">5
-                  項納入產品開發</span>。擅長跨部門溝通與專案進度追蹤</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- 工作經歷 -->
-      <div class="section" id="experience">
-        <div class="section-title">工作經歷</div>
-        <hr class="section-divider">
-
-        <div class="exp-item">
-          <div class="exp-header">
-            <span class="exp-title">Cloud Solution Architect 培訓班</span>
-            <span class="exp-dot">•</span>
-            <span class="exp-company">台科大</span>
-            <span class="exp-date">2025.11 - 2026.06</span>
-          </div>
-          <ul class="exp-list">
-            <li>學習 Python、Docker、GCP 雲端部署、LLM API 整合等核心技術，全職培訓 8 個月</li>
-            <li>完成三項獨立 AI 作品並實際部署上線，含 <span class="highlight-orange">LINE Bot 記帳系統、個資保護引擎與靜態音樂導覽網站</span></li>
-            <li>習得從需求定義、系統架構、API 串接到維運監控的完整產品交付流程</li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-header">
-            <span class="exp-title">醫療儀器製造業 - PM 實習生</span>
-            <span class="exp-dot">•</span>
-            <span class="exp-company">鯨揚科技股份有限公司</span>
-            <span class="exp-date">2023.04 - 2024.02</span>
-          </div>
-          <ul class="exp-list">
-            <li>分析多項競品，提出 10 項功能建議，<span class="highlight-orange">5 項納入產品開發</span></li>
-            <li>設計 3 項功能 wireframe，其中 2 項成功導入開發階段</li>
-            <li>參與 2 次產品測試，優化 UI 文案與操作動線</li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-header">
-            <span class="exp-title">自動化機台製造業 - 採購實習生</span>
-            <span class="exp-dot">•</span>
-            <span class="exp-company">百睿達有限公司</span>
-            <span class="exp-date">2022.01 - 2023.02</span>
-          </div>
-          <ul class="exp-list">
-            <li>管理 200+ 項料件與倉庫領料，協助工程測試作業</li>
-            <li>每月處理 100+ 份採購單，<span class="highlight-orange">系統準確率維持 99%</span></li>
-            <li>優化領料作業流程，<span class="highlight-orange">取料時間縮短 30%</span></li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-header">
-            <span class="exp-title">電商與自有品牌 - 行銷實習生</span>
-            <span class="exp-dot">•</span>
-            <span class="exp-company">小宇宙視覺股份有限公司</span>
-            <span class="exp-date">2020.04 - 2021.09</span>
-          </div>
-          <ul class="exp-list">
-            <li>執行 5 檔 Meta 廣告，<span class="highlight-orange">平均 CTR 提升至 5%，CPC 降低 30%</span></li>
-            <li>合作 30 位 KOL，平均每位觸及 3–5 萬人次，<span class="highlight-orange">累計破百萬</span></li>
-            <li>分析 GA 數據，優化首頁動線，<span class="highlight-orange">停留時間提升 20%、跳出率下降 10%</span></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <!-- 作品集 -->
+      <!-- PROJECTS -->
       <div class="section" id="projects">
-        <div class="section-title">作品集</div>
+        <div class="section-title">Projects</div>
         <hr class="section-divider">
 
         <div class="project-grid">
 
           <div class="project-item">
             <div class="project-img">
-              <img src="Linebot-photo.png" class="linebot-img" alt="LINE Bot 記帳系統">
+              <img src="Secure-PII-photo.jpg" class="pii-img" alt="企業級 PII 個資保護與還原引擎">
             </div>
             <div class="project-body">
-              <div class="project-title">LINE Bot 記帳系統</div>
-              <div class="project-desc">結合 n8n 與 Gemini 打造 24/7 自然語言記帳系統，實作 Webhook 冪等性防重複記帳，透過 Swap 解決 GCP e2-micro OOM 問題，達成<span class="highlight-orange">月成本 $0</span> 穩定維運。</div>
-              <div class="project-tags">#n8n #Gemini API #Prompt Engineering #Docker #GCP</div>
+              <div class="project-title">企業級 PII 個資保護與還原引擎</div>
+              <ul class="project-points">
+                <li><span class="project-point-label">專案概述：</span>針對企業導入雲端 LLM 的資安痛點，獨立開發具備零信任架構的個資去識別化系統。</li>
+                <li><span class="project-point-label">技術應用：</span>運用 Python 結合 spaCy NER 進行語意辨識，實作三層遮罩機制，精準攔截動態文本中的機敏資料。</li>
+                <li><span class="project-point-label">架構設計：</span>記憶體級代碼對照表 (Vault)，資料不寫入磁碟以阻斷外洩風險；並針對 LLM 格式損壞實作模糊比對容錯機制。</li>
+                <li><span class="project-point-label">專案成果：</span>於 100 筆客服資料測試中達成 <span class="highlight-orange">100% 屏蔽率</span>，並兼顧高還原成功率，成功解決 AI 上雲的法規限制。</li>
+              </ul>
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">spaCy NER</span>
+                <span class="project-tag">Gemini API</span>
+                <span class="project-tag">Docker</span>
+                <span class="project-tag">系統架構設計</span>
+              </div>
               <div class="project-links">
-                <a class="project-link" href="https://github.com/benyuan0328/LineBot-Accounting" target="_blank">GitHub →</a>
+                <a class="project-link" href="https://youtu.be/bvDmCw04GS8" target="_blank" rel="noopener noreferrer">Demo 影片 →</a>
+                <a class="project-link"
+                  href="https://docs.google.com/presentation/d/1yc_nuxxBc5XQOCdqUnYiGm1DdHl85eL2KgocbaqJ8c0/edit?slide=id.p#slide=id.p"
+                  target="_blank" rel="noopener noreferrer">技術簡報 →</a>
               </div>
             </div>
           </div>
 
           <div class="project-item">
             <div class="project-img">
-              <img src="Secure-PII-photo.jpg" class="pii-img" alt="PII 個資保護引擎">
+              <img src="Linebot-photo.png" class="linebot-img" alt="Line Bot 智能對話記帳系統">
             </div>
             <div class="project-body">
-              <div class="project-title">PII 個資保護引擎</div>
-              <div class="project-desc">企業級個資去識別化引擎，實作三層遮罩與容錯還原機制，於 100 筆客服資料測試達 <span class="highlight-orange">100%
-                  屏蔽率</span>，Vault
-                不落盤，符合零知識防禦設計</div>
-              <div class="project-tags">#Python #spaCy NER #Gemini API #Docker</div>
+              <div class="project-title">Line Bot 智能對話記帳系統</div>
+              <ul class="project-points">
+                <li><span class="project-point-label">專案概述：</span>結合 LLM 自然語言處理與自動化工作流，打造降低使用者記帳門檻的 24/7 對話式助理。</li>
+                <li><span class="project-point-label">開發實作：</span>結合 n8n 與 Gemini 打造自然語言記帳系統；並實作 Webhook 冪等性設計，有效防止網路延遲導致的重複記帳問題。</li>
+                <li><span class="project-point-label">雲端維運：</span>將服務容器化部署於 GCP 雲端環境，透過 Swap 記憶體優化技術解決微型伺服器 (e2-micro) 的 OOM 問題，實現低成本且高可用性的系統維運。</li>
+              </ul>
+              <div class="project-tags">
+                <span class="project-tag">n8n</span>
+                <span class="project-tag">Gemini API</span>
+                <span class="project-tag">Python</span>
+                <span class="project-tag">GCP</span>
+                <span class="project-tag">Docker</span>
+              </div>
               <div class="project-links">
-                <a class="project-link" href="https://youtu.be/bvDmCw04GS8" target="_blank">Demo 影片 →</a>
-                <a class="project-link"
-                  href="https://docs.google.com/presentation/d/1yc_nuxxBc5XQOCdqUnYiGm1DdHl85eL2KgocbaqJ8c0/edit?slide=id.p#slide=id.p"
-                  target="_blank">技術簡報 →</a>
+                <a class="project-link" href="https://github.com/benyuan0328/LineBot-Accounting" target="_blank" rel="noopener noreferrer">GitHub →</a>
               </div>
             </div>
           </div>
@@ -767,11 +803,21 @@
               <img src="YanZi-wikipedia.jpg" class="yanzi-img" alt="孫燕姿音樂導覽">
             </div>
             <div class="project-body">
-              <div class="project-title">孫燕姿《天黑黑》音樂導覽網站</div>
-              <div class="project-desc">原生 Audio API 客製化播放器，1,578 行單一 HTML，零外部依賴，完整 RWD，部署於 AWS S3</div>
-              <div class="project-tags">#HTML5 #Vanilla CSS #JavaScript #AWS S3</div>
-              <a class="project-link" href="http://0515ben.s3-website-us-east-1.amazonaws.com" target="_blank">Live Site
-                →</a>
+              <div class="project-title">孫燕姿《天黑黑》音樂導覽一頁式網站 (AI 敏捷開發)</div>
+              <ul class="project-points">
+                <li><span class="project-point-label">專案概述：</span>從行銷宣傳視角出發，運用 AI 協同開發模式快速建置具備互動體驗的專屬宣傳著陸頁 (Landing Page)。</li>
+                <li><span class="project-point-label">敏捷開發：</span>運用 Vibe Coding 產出前端程式碼，客製化原生 Audio API 播放器，實現輕量化架構與完整 RWD 響應式設計。</li>
+                <li><span class="project-point-label">行銷與部署：</span>規劃網頁資訊層次與視覺動線以提升互動率，並將靜態網頁部署於 AWS S3，以達成高載入速度與穩定上線。</li>
+              </ul>
+              <div class="project-tags">
+                <span class="project-tag">Vibe Coding</span>
+                <span class="project-tag">HTML5 / CSS / JS</span>
+                <span class="project-tag">AWS S3</span>
+                <span class="project-tag">UI/UX 企劃</span>
+              </div>
+              <div class="project-links">
+                <a class="project-link" href="http://0515ben.s3-website-us-east-1.amazonaws.com" target="_blank" rel="noopener noreferrer">Live Site →</a>
+              </div>
             </div>
           </div>
 
@@ -781,71 +827,264 @@
             </div>
             <div class="project-body">
               <div class="project-title">PetGo｜寵物友善空間自媒體</div>
-              <div class="project-desc">從零創辦寵物垂直自媒體，累積 <span class="highlight-orange">23,000+ 真實追蹤者</span>，全台 200
-                間店家探店，單支影片最高五十萬觀看</div>
-              <div class="project-tags">#Instagram Reels #短影音策略 #社群數據分析 #商務開發</div>
-              <a class="project-link" href="https://www.instagram.com/petgo.tw/" target="_blank">Instagram →</a>
+              <ul class="project-points">
+                <li><span class="project-point-label">專案概述：</span>從零到一獨立創辦寵物垂直領域自媒體品牌，負責內容企劃、社群營運與商務開發。</li>
+                <li><span class="project-point-label">成長策略：</span>深入洞察 Instagram Reels 演算法，優化前 3 秒視覺鉤子設計以提升觀看留存率。</li>
+                <li><span class="project-point-label">專案成果：</span>成功累積 <span class="highlight-orange">23,000+ 真實追蹤者</span>，完成全台 <span class="highlight-orange">200 間店家</span>探店企劃，單支短影音最高創下 <span class="highlight-orange">50 萬次</span>自然流量觀看。</li>
+              </ul>
+              <div class="project-tags">
+                <span class="project-tag">Instagram Reels</span>
+                <span class="project-tag">內容企劃</span>
+                <span class="project-tag">數據分析</span>
+                <span class="project-tag">社群營運</span>
+              </div>
+              <div class="project-links">
+                <a class="project-link" href="https://www.instagram.com/petgo.tw/" target="_blank" rel="noopener noreferrer">Instagram →</a>
+              </div>
             </div>
           </div>
 
         </div>
       </div>
 
-      <!-- 技能 -->
+      <!-- SKILLS -->
       <div class="section" id="skills">
-        <div class="section-title">技能</div>
+        <div class="section-title">Skills</div>
         <hr class="section-divider">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem;">
-          <div class="skills-block">
-            <div class="skills-block-title">AI / LLM</div>
-            <ul class="skills-list">
-              <li>Prompt Engineering</li>
-              <li>Gemini API / LLM API 串接</li>
-              <li>n8n Workflow 自動化</li>
-              <li>spaCy NER 自然語言處理</li>
-            </ul>
+        <div class="skills-grid">
+          <div class="skills-card">
+            <div class="skills-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="7" y="8" width="10" height="8" rx="2" />
+                <path d="M12 4v4" />
+                <path d="M8 12h.01" />
+                <path d="M16 12h.01" />
+                <path d="M9 16v2" />
+                <path d="M15 16v2" />
+                <path d="M5 11H3" />
+                <path d="M21 11h-2" />
+              </svg>
+            </div>
+            <div class="skills-card-body">
+              <div class="skills-card-title">AI 應用與自動化 <span class="skills-title-en">（AI & Automation）</span></div>
+              <div class="skills-summary">精通 <span class="highlight-orange">Prompt Engineering</span> 與 <span class="highlight-orange">Gemini / LLM API 串接</span>，能設計具備高容錯率與防幻覺機制的 AI 應用架構。熟練運用 <span class="highlight-orange">n8n 自動化 Workflow</span>，能跨平台串接 API 以取代人工重複性作業，提升營運效率。</div>
+            </div>
           </div>
-          <div class="skills-block">
-            <div class="skills-block-title">開發 / 部署</div>
-            <ul class="skills-list">
-              <li>Python、HTML / CSS / JavaScript</li>
-              <li>Docker、Docker Compose</li>
-              <li>GCP e2-micro、AWS S3</li>
-              <li>Git 版本控制</li>
-            </ul>
+
+          <div class="skills-card">
+            <div class="skills-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M17.5 19H8a5 5 0 1 1 1.1-9.88A6 6 0 0 1 20 12.5A3.5 3.5 0 0 1 17.5 19Z" />
+              </svg>
+            </div>
+            <div class="skills-card-body">
+              <div class="skills-card-title">開發與雲端部署 <span class="skills-title-en">（Development & Cloud）</span></div>
+              <div class="skills-summary">熟悉 <span class="highlight-orange">Python </span>與 <span class="highlight-orange">HTML / CSS / JavaScript</span> 網頁前端技術，並具備 <span class="highlight-orange">Vibe Coding 實戰經驗</span>，能快速建置產品原型 (Prototype)。熟悉 Git 版本控制協作流程，並能運用 <span class="highlight-orange">Docker</span> 進行應用的容器化封裝與部署。</div>
+            </div>
           </div>
-          <div class="skills-block">
-            <div class="skills-block-title">行銷 / 數據</div>
-            <ul class="skills-list">
-              <li>Meta 廣告操作（CTR、CPC 優化）</li>
-              <li>Google Analytics 數據分析</li>
-              <li>KOL 行銷接洽與成效追蹤</li>
-              <li>Instagram Reels 演算法操盤</li>
-            </ul>
+
+          <div class="skills-card">
+            <div class="skills-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M4 19V5" />
+                <path d="M4 19h16" />
+                <rect x="7" y="12" width="3" height="4" rx="1" />
+                <rect x="12" y="9" width="3" height="7" rx="1" />
+                <rect x="17" y="6" width="3" height="10" rx="1" />
+              </svg>
+            </div>
+            <div class="skills-card-body">
+              <div class="skills-card-title">行銷與數據營運 <span class="skills-title-en">（Growth Marketing & Data）</span></div>
+              <div class="skills-summary">深入理解 <span class="highlight-orange">Instagram Reels 短影音演算法</span>，具備從腳本企劃、視覺設計到自然流量成長的完整操盤能力。具備 <span class="highlight-orange">Google Analytics (GA)</span> 用戶行為分析概念，熟悉 Meta 廣告投放邏輯，具備 <span class="highlight-orange">A/B Testing </span>觀念，專注於 CTR 與 CPC 的成本優化與轉換率提升。</div>
+            </div>
           </div>
-          <div class="skills-block">
-            <div class="skills-block-title">產品 / 企劃</div>
-            <ul class="skills-list">
-              <li>競品分析、使用者研究</li>
-              <li>Wireframe 設計與 UI 測試</li>
-              <li>短影音腳本企劃與製作</li>
-              <li>跨部門溝通與專案管理</li>
-            </ul>
+
+          <div class="skills-card">
+            <div class="skills-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="7" cy="8" r="3" />
+                <path d="M10 8h4" />
+                <circle cx="17" cy="16" r="3" />
+                <path d="M14 16h-4" />
+                <path d="M7 11v3" />
+                <path d="M17 13v-3" />
+              </svg>
+            </div>
+            <div class="skills-card-body">
+              <div class="skills-card-title">產品企劃與專案管理 <span class="skills-title-en">（Product & PM）</span></div>
+              <div class="skills-summary">擅長<span class="highlight-orange">使用者研究</span>與<span class="highlight-orange">競品分析</span>，能精準收斂商業需求，並獨立繪製高保真 Wireframe 與執行 UI 可用性測試。具備開發、行銷與企劃的跨域背景，能作為<span class="highlight-orange">工程團隊與商業端之間的橋樑</span>，有效降低跨部門溝通成本，推進專案如期交付。</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- FOOTER -->
-      <div class="footer-msg">
-        <div class="footer-msg-icon">👋</div>
-        <div class="footer-msg-text">
-          感謝您閱讀我的履歷，希望能有面試機會，讓您更進一步認識我。<br>
-          歡迎來信聯繫：<a href="mailto:benyuan0328@gmail.com">benyuan0328@gmail.com</a>
+      <!-- EXPERIENCE -->
+      <div class="section" id="experience">
+        <div class="section-title">Experience</div>
+        <hr class="section-divider">
+
+        <div class="exp-subsection">
+          <div class="exp-subsection-title">Work Experience</div>
+
+          <div class="exp-subsection-content">
+            <div class="exp-item">
+              <div class="exp-header">
+                <span class="exp-title">醫療儀器製造業 - PM 實習生</span>
+                <span class="exp-dot">•</span>
+                <span class="exp-company">鯨揚科技股份有限公司</span>
+                <span class="exp-date">2023.04 - 2024.02</span>
+              </div>
+              <ul class="exp-list">
+                <li>分析多項競品，提出 10 項功能建議，<span class="highlight-orange">5 項納入產品開發</span></li>
+                <li>設計 3 項功能 wireframe，其中 2 項成功導入開發階段</li>
+                <li>參與 2 次產品測試，優化 UI 文案與操作動線</li>
+              </ul>
+            </div>
+
+            <div class="exp-item">
+              <div class="exp-header">
+                <span class="exp-title">自動化機台製造業 - 採購實習生</span>
+                <span class="exp-dot">•</span>
+                <span class="exp-company">百睿達有限公司</span>
+                <span class="exp-date">2022.01 - 2023.02</span>
+              </div>
+              <ul class="exp-list">
+                <li>管理 200+ 項料件與倉庫領料，協助工程測試作業</li>
+                <li>每月處理 100+ 份採購單，<span class="highlight-orange">系統準確率維持 99%</span></li>
+                <li>優化領料作業流程，<span class="highlight-orange">取料時間縮短 30%</span></li>
+              </ul>
+            </div>
+
+            <div class="exp-item">
+              <div class="exp-header">
+                <span class="exp-title">電商與自有品牌 - 行銷實習生</span>
+                <span class="exp-dot">•</span>
+                <span class="exp-company">小宇宙視覺股份有限公司</span>
+                <span class="exp-date">2020.04 - 2021.09</span>
+              </div>
+              <ul class="exp-list">
+                <li>執行 5 檔 Meta 廣告，<span class="highlight-orange">平均 CTR 提升至 5%，CPC 降低 30%</span></li>
+                <li>合作 30 位 KOL，平均每位觸及 3–5 萬人次，<span class="highlight-orange">累計破百萬</span></li>
+                <li>分析 GA 數據，優化首頁動線，<span class="highlight-orange">停留時間提升 20%、跳出率下降 10%</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-subsection">
+          <div class="exp-subsection-title">Education & Training</div>
+
+          <div class="exp-subsection-content">
+            <div class="exp-item">
+              <div class="exp-header">
+                <span class="exp-title">Cloud Solution Architect 培訓班</span>
+                <span class="exp-dot">•</span>
+                <span class="exp-company">國立臺灣科技大學</span>
+                <span class="exp-date">2025.11 - 2026.06</span>
+              </div>
+              <ul class="exp-list">
+                <li>學習 Python、Docker、GCP 雲端部署、LLM API 整合等核心技術，全職培訓 8 個月</li>
+                <li>完成三項獨立 AI 作品並實際部署上線，含 <span class="highlight-orange">Line Bot 智能對話記帳系統、企業級 PII 個資保護還原引擎</span>與<span class="highlight-orange">靜態音樂導覽網站</span></li>
+                <li>習得從需求定義、系統架構、API 串接到維運監控的完整產品交付流程</li>
+              </ul>
+            </div>
+
+            <div class="exp-item">
+              <div class="exp-header">
+                <span class="exp-title">數位行銷系 學士</span>
+                <span class="exp-dot">•</span>
+                <span class="exp-company">國立臺北大學</span>
+                <span class="exp-date">2020.09 - 2025.12</span>
+              </div>
+              <ul class="exp-list">
+                <li>具備紮實的商業管理與數位行銷學術背景，擅長將複雜的商業邏輯與市場痛點，精準轉化為具備可行性的 IT 工具與自動化產品需求</li>
+                <li>修習課程涵蓋數據分析、使用者研究、市場競品分析，將行銷思維融入技術開發中，<span class="highlight-orange">具備稀缺的技術型 PM 與 MarTech 開發潛力</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-subsection">
+          <div class="exp-subsection-title">Certification</div>
+          <div class="exp-subsection-content">
+            <div class="cert-grid">
+              <div class="cert-item">
+                <div class="cert-title">Microsoft AI-900</div>
+                <div class="cert-meta">Azure AI Fundamentals</div>
+              </div>
+              <div class="cert-item">
+                <div class="cert-title">n8n Level 1</div>
+                <div class="cert-meta">Workflow Automation Fundamentals</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="section" id="contact">
+        <div class="section-title">Contact</div>
+        <hr class="section-divider">
+        <div class="footer-msg">
+          <div class="footer-msg-icon">👋</div>
+          <div class="footer-msg-text">
+            感謝您閱讀我的履歷，希望能有面試機會，讓您更進一步認識我。<br>
+            歡迎來信聯繫：<a href="mailto:benyuan0328@gmail.com">benyuan0328@gmail.com</a>
+          </div>
         </div>
       </div>
 
     </div>
   </div>
+
+  <script>
+    const navTabs = document.querySelectorAll(".nav-tab");
+    const sections = document.querySelectorAll("#about, #projects, #skills, #experience, #contact");
+
+    function setActiveNav(id) {
+      navTabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.getAttribute("href") === `#${id}`);
+      });
+    }
+
+    navTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        setActiveNav(tab.getAttribute("href").slice(1));
+      });
+    });
+
+    function updateActiveNavOnScroll() {
+      const navHeight = document.querySelector("nav").offsetHeight;
+      const activationLine = window.scrollY + navHeight + 96;
+      let activeId = sections[0].id;
+
+      sections.forEach((section) => {
+        if (section.offsetTop <= activationLine) {
+          activeId = section.id;
+        }
+      });
+
+      setActiveNav(activeId);
+    }
+
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateActiveNavOnScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", updateActiveNavOnScroll);
+    updateActiveNavOnScroll();
+  </script>
 
 </body>
 
